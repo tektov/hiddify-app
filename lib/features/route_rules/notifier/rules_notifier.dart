@@ -64,7 +64,7 @@ enum BuiltinRule {
       TargetPlatform.linux => t.pages.settings.routing.builtinRules.systemDirect.linux,
     },
     blockAds => t.pages.settings.routing.builtinRules.blockAds,
-    bypassRegion => t.pages.settings.routing.builtinRules.bypassRegion(region: region.presentName(t)),
+    bypassRegion => t.pages.settings.routing.builtinRules.bypassRegion(region: 'из России'),
   };
 
   Rule get rule => switch (this) {
@@ -160,9 +160,13 @@ enum BuiltinRule {
         '$_geoUrl/block/geoip-phishing.srs',
       ],
     ),
+    // Keep Russian traffic inside the VPN tunnel and send it to the active profile.
+    // With the Moscow profile selected, Xray on the Moscow hub applies Freedom for RU
+    // destinations and the configured foreign balancer for everything else.
     bypassRegion => Rule(
-      outbound: Outbound.direct,
-      ruleSets: ['$_geoUrl/country/geosite-{region}.srs', '$_geoUrl/country/geoip-{region}.srs'],
+      outbound: Outbound.proxy,
+      ruleSets: ['$_geoUrl/country/geosite-ru.srs', '$_geoUrl/country/geoip-ru.srs'],
+      domainSuffixes: ['ru', 'su', 'рф'],
     ),
   }..name = key;
 }
@@ -184,15 +188,11 @@ class RulesNotifier extends _$RulesNotifier with AppLogger {
     return _withBuiltins(file.existsSync() ? RouteRule.fromBuffer(file.readAsBytesSync()).rules : []);
   }
 
-  /// Every built-in rule once, with the app's content and the user's switch and place; the ones missing go
-  /// first, as in a new list. The region rule does nothing while the region is Other, so it's left out then.
+  /// Every built-in rule once, with the app's content and the user's switch; missing rules go first.
   List<Rule> _withBuiltins(List<Rule> saved) {
-    final region = ref.read(ConfigOptions.region);
-    // the built-ins the list needs, in their own order; each one found in the saved list is crossed off
-    final missing = {
-      for (final builtin in BuiltinRule.values)
-        if (builtin != BuiltinRule.bypassRegion || region != Region.other) builtin,
-    };
+    // Keep every built-in rule on every installation, independent of the handset's country.
+    // The Russian GeoIP/GeoSite rule is fixed to RU; it does not follow locale or timezone.
+    final missing = Set<BuiltinRule>.of(BuiltinRule.values);
     final rules = <Rule>[];
     for (final rule in saved) {
       final builtin = BuiltinRule.of(rule);
