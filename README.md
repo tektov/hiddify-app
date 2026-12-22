@@ -1,3 +1,18 @@
+# belaganet VPN — Android MVP
+
+This repository is a personal-use Android client fork based on the open-source Hiddify app and Hiddify Core (sing-box).
+
+- App name: **belaganet VPN**
+- Android application ID: `com.belaganet.vpn`
+- Initial target: Android smartphones
+- Server policy: no bundled VPN servers and no preloaded free-server catalogue. The user imports their own 3x-ui / VLESS / sing-box subscriptions.
+- Russian routing: GeoIP RU, GeoSite RU, and the `.ru`, `.su`, and `.рф` suffixes are routed through the selected VPN profile. With the Moscow profile selected, the Moscow Xray hub applies its existing Freedom and foreign-balancer rules.
+- GeoIP/GeoSite rule-set files are maintained upstream and downloaded/cached by the core; the routing policy itself is built into the app.
+
+See [BELAGANET.md](BELAGANET.md) for the architecture and build notes. The original Hiddify README and upstream attribution are retained below.
+
+---
+
 <div dir="ltr" align=center>
 
 [**فارسی 🇮🇷**](README_fa.md) / [**Русский 🇷🇺**](README_ru.md) / [**简体中文 🇨🇳**](README_cn.md) / [**日本語 🇯🇵**](README_ja.md) / [**Português-BR 🇧🇷**](README_br.md) / [**ไทย 🇹🇭**](README_th.md)
