@@ -1,6 +1,6 @@
 {
   "common": {
-    "appTitle": "Hiddify",
+    "appTitle": "belaganet VPN",
     "start": "Начать",
     "version": "Версия",
     "ok": "OK",
@@ -101,9 +101,9 @@
     }
   },
   "intro": {
-    "banner": "Всё для свободного доступа в интернет",
+    "banner": "Защищённое подключение к вашим VPN-серверам",
     "termsAndPolicyCaution(rich)": "Продолжая, Вы соглашаетесь с ${tap(@:pages.about.termsAndConditions)}",
-    "info(rich)": "Сделано с ❤️ Hiddify. ${tap_source(Открытый исходный код)} и ${tap_license(Лицензия)}"
+    "info(rich)": "belaganet VPN создан на основе открытого проекта Hiddify. ${tap_source(Открытый исходный код)} и ${tap_license(Лицензия)}"
   },
   "pages": {
     "home": {
@@ -115,7 +115,7 @@
       "tapProfileToSwitch": "Нажмите для выбора профиля"
     },
     "homeWidget": {
-      "openApp": "Открыть Hiddify",
+      "openApp": "Открыть belaganet VPN",
       "tapAgainToStop": "Нажмите ещё раз, чтобы остановить",
       "actions": {
         "connect": "Подключиться",
@@ -1110,7 +1110,7 @@
             "linux": "Обновления Linux"
           },
           "blockAds": "Блокировка рекламы и вирусов",
-          "bypassRegion": "Обход сайтов региона $region"
+          "bypassRegion": "Трафик $region через Москву"
         },
         "appBasedRouting": {
           "title": "Маршрутизация по приложениям",
