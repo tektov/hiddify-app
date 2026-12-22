@@ -1,6 +1,6 @@
 {
   "common": {
-    "appTitle": "Hiddify",
+    "appTitle": "belaganet VPN",
     "start": "Start",
     "version": "Version",
     "ok": "OK",
@@ -97,9 +97,9 @@
     }
   },
   "intro": {
-    "banner": "All you need for an unrestricted internet",
+    "banner": "Your private connection through your own VPN servers",
     "termsAndPolicyCaution(rich)": "By continuing you agree to ${tap(@:pages.about.termsAndConditions)}",
-    "info(rich)": "Made with ❤️ by Hiddify. ${tap_source(Open source)} and ${tap_license(License)}"
+    "info(rich)": "belaganet VPN is built on the open-source Hiddify project. ${tap_source(Open source)} and ${tap_license(License)}"
   },
   "pages": {
     "home": {
@@ -111,7 +111,7 @@
       "tapProfileToSwitch": "Tap the profile to switch profiles"
     },
     "homeWidget": {
-      "openApp": "Open Hiddify",
+      "openApp": "Open belaganet VPN",
       "tapAgainToStop": "Tap again to stop",
       "actions": {
         "connect": "Connect",
@@ -1094,7 +1094,7 @@
             "linux": "Linux updates"
           },
           "blockAds": "Ads and malware",
-          "bypassRegion": "Sites in $region"
+          "bypassRegion": "Traffic $region via Moscow"
         },
         "appBasedRouting": {
           "title": "App-based routing",
