@@ -1,0 +1,72 @@
+name: belaganet Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - belaganet-android
+    paths:
+      - 'android/**'
+      - 'assets/**'
+      - 'lib/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - 'Makefile'
+      - 'dependencies.properties'
+      - '.github/workflows/belaganet-android.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: belaganet-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build belaganet VPN APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CHANNEL: prod
+      SENTRY_DSN: ''
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: platform-tools
+
+      - name: Prepare Flutter and sing-box core
+        uses: ./.github/actions/setup-flutter
+        with:
+          platform: android-apk
+          install-deps: false
+          generated-code: false
+
+      - name: Build release APK
+        run: flutter build apk --release --target lib/main_prod.dart
+
+      - name: Collect APKs
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          cp build/app/outputs/flutter-apk/*.apk out/
+          ls -lh out/
+
+      - name: Upload belaganet APKs
+        uses: actions/upload-artifact@v7
+        with:
+          name: belaganet-vpn-android-apk
+          path: out/*.apk
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: error
